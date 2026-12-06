@@ -1,0 +1,28 @@
+
+apiVersion: kibana.k8s.elastic.co/v1
+kind: Kibana
+
+metadata:
+  name: logging-kibana
+  namespace: logging
+
+spec:
+  version: 9.5.7
+
+  count: 1
+
+  elasticsearchRef:
+    name: logging-es
+
+  podTemplate:
+    spec:
+      containers:
+        - name: kibana
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              cpu: "1"
+              memory: 2Gi
+

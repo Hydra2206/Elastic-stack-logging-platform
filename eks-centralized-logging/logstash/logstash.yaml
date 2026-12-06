@@ -1,0 +1,84 @@
+
+apiVersion: logstash.k8s.elastic.co/v1alpha1
+kind: Logstash
+
+metadata:
+  name: logging-logstash
+  namespace: logging
+
+spec:
+  version: 9.5.7
+
+  count: 1
+
+  elasticsearchRefs:
+    - name: logging-es
+      clusterName: logging
+
+  pipelines:
+    - pipeline.id: main
+      config.string: |
+        input {
+          http {
+            port => 8080
+            add_field => {
+              "[@metadata][input-http]" => "true"
+            }
+          }
+        }
+
+        filter {
+          if [@metadata][input-http] {
+            date {
+              match => ["timestamp", "ISO8601"]
+              target => "@timestamp"
+            }
+
+            mutate {
+              remove_field => ["timestamp"]
+            }
+          }
+        }
+
+        output {
+          elasticsearch {
+            hosts => ["${LOGGING_ES_HOSTS}"]
+            user => "${LOGGING_ES_USER}"
+            password => "${LOGGING_ES_PASSWORD}"
+            ssl_certificate_authorities => "${LOGGING_ES_SSL_CERTIFICATE_AUTHORITY}"
+            index => "k8s-logs-%{+yyyy.MM.dd}"
+          }
+
+          stdout {
+            codec => rubydebug
+          }
+        }
+
+  podTemplate:
+    spec:
+      containers:
+        - name: logstash
+
+          env:
+            - name: LS_JAVA_OPTS
+              value: "-Xms512m -Xmx512m"
+
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              cpu: "1"
+              memory: 2Gi
+
+  services:
+    - name: http
+      service:
+        spec:
+          type: ClusterIP
+          ports:
+            - name: http
+              port: 8080
+              protocol: TCP
+              targetPort: 8080
+
