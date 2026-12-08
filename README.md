@@ -4,7 +4,7 @@ Tools used:
 Fluentbit -> Logstash -> ElasticSearch -> Kibana
 
 Fluentbit is collecting app and container level logs;
-Logstash is enriching those logs and sending those logs to ElasticSearch;
+Logstash is enriching logs and sending those logs to ElasticSearch;
 ElasticSearch is used for indexing and make the searching faster;
 Kibana is used for data discovery and creating Dashboard and data visualization;
 
@@ -22,4 +22,9 @@ Steps to cofigure resources inside cluster
 
 PS: steps 8 and 9 performed in Kibana Dev tools
 
-Steps for execution of this DEMO project
+########### IMPORTANT CONCEPTS TO UNDERSTAND ############
+1) How fluentbit is collecting application logs as inputs & outputs events to logstash using HTTP
+2) How Logstash piplines works
+3) Index management
+
+
