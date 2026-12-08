@@ -8,7 +8,7 @@ Logstash is enriching those logs and sending those logs to ElasticSearch;
 ElasticSearch is used for indexing and make the searching faster;
 Kibana is used for data discovery and creating Dashboard and data visualization;
 
-Steps
+Steps to cofigure resources inside cluster
 1. Install ECK CRDs
 2. Install ECK operator
 3. StatefulSet for ElastciSearch resource
@@ -21,3 +21,5 @@ Steps
 10.Created Kibana dashboards
 
 PS: steps 8 and 9 performed in Kibana Dev tools
+
+Steps for execution of this DEMO project
