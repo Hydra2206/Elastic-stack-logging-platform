@@ -28,3 +28,33 @@ PS: steps 8 and 9 performed in Kibana Dev tools
 3) Index management
 
 
+# We can access kibana UI 
+kubectl port-forward \
+  service/logging-kibana-kb-http \
+  5601:5601 \
+  -n logging
+
+# Create a test container for generating sample logs
+  kubectl run log-generator \
+  -n ecommerce \
+  --image=busybox:1.36 \
+  --restart=Never \
+  -- /bin/sh -c '
+    i=0
+    while true; do
+      echo "{\"level\":\"INFO\",\"service\":\"log-generator\",\"message\":\"Hello from EKS\",\"sequence\":$i}"
+      i=$((i+1))
+      sleep 5
+    done
+  '
+
+  # check FluentBit logs
+  kubectl logs -n logging \
+  -l app.kubernetes.io/name=fluent-bit \
+  --since=5m
+
+  # check Logstash logs
+  kubectl logs -n logging \
+  logging-logstash-ls-0 \
+  --since=5m
+
