@@ -1,0 +1,35 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kibana-ingress
+  namespace: logging
+  annotations:
+    # Create an internet-facing ALB
+    alb.ingress.kubernetes.io/scheme: internet-facing
+
+    # Route traffic directly to pod IPs
+    alb.ingress.kubernetes.io/target-type: ip
+
+    # Kibana backend uses HTTPS
+    alb.ingress.kubernetes.io/backend-protocol: HTTPS
+
+    # ALB health check configuration
+    alb.ingress.kubernetes.io/healthcheck-protocol: HTTPS
+    alb.ingress.kubernetes.io/healthcheck-path: /health
+    alb.ingress.kubernetes.io/success-codes: '200-399'
+
+    # HTTPS listener and ACM certificate
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+
+spec:
+  ingressClassName: alb
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: logging-kibana-kb-http
+                port:
+                  number: 5601

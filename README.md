@@ -28,7 +28,7 @@ PS: steps 8 and 9 performed in Kibana Dev tools
 3) Index management
 
 
-# We can access kibana UI
+# Access kibana UI
 ```
 kubectl port-forward \
   service/logging-kibana-kb-http \
@@ -51,14 +51,14 @@ kubectl port-forward \
     done
   '
   ```
-  # check FluentBit logs
+# check FluentBit logs
   ```
   kubectl logs -n logging \
   -l app.kubernetes.io/name=fluent-bit \
   --since=5m
   ```
 
-  # check Logstash logs
+# check Logstash logs
   ```
   kubectl logs -n logging \
   logging-logstash-ls-0 \
